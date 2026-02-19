@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinFlow — Smart Financial Tracker</title>
+    <meta name="description"
+        content="Track your income, allocate budgets with the 50/30/20 rule, monitor expenses, and reach your savings goals with FinFlow.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo-icon">💰</span>
+            <span class="logo-text">Fin<span class="accent">Flow</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#budget" class="nav-link">Budget</a>
+            <a href="#expenses" class="nav-link">Expenses</a>
+            <a href="#savings" class="nav-link">Savings</a>
+            <a href="#tips" class="nav-link">Tips</a>
+        </div>
+        <button class="btn-reset" id="resetAllBtn" title="Reset All Data">
+            <span>🔄</span> Reset
+        </button>
+    </nav>
+
+    <!-- ===== HERO / INCOME INPUT ===== -->
+    <header class="hero" id="dashboard">
+        <div class="hero-content">
+            <h1 class="hero-title">Take Control of Your <span class="accent">Finances</span></h1>
+            <p class="hero-subtitle">Enter your monthly income and let FinFlow guide your spending, saving, and
+                budgeting.</p>
+            <div class="income-input-group">
+                <span class="currency-symbol">₹</span>
+                <input type="number" id="monthlyIncome" class="income-input" placeholder="Enter monthly income..."
+                    min="0" step="100">
+                <button class="btn-primary" id="setIncomeBtn">Set Income</button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <canvas id="heroDonut" width="220" height="220"></canvas>
+            <div class="donut-center-label">
+                <span class="donut-label-title">Budget</span>
+                <span class="donut-label-value" id="donutCenterValue">—</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== DASHBOARD SUMMARY CARDS ===== -->
+    <section class="summary-cards">
+        <div class="card summary-card card-income">
+            <div class="card-icon">💵</div>
+            <div class="card-info">
+                <span class="card-label">Monthly Income</span>
+                <span class="card-value" id="cardIncome">₹0</span>
+            </div>
+        </div>
+        <div class="card summary-card card-spent">
+            <div class="card-icon">🛒</div>
+            <div class="card-info">
+                <span class="card-label">Total Spent</span>
+                <span class="card-value" id="cardSpent">₹0</span>
+            </div>
+        </div>
+        <div class="card summary-card card-remaining">
+            <div class="card-icon">💎</div>
+            <div class="card-info">
+                <span class="card-label">Remaining</span>
+                <span class="card-value" id="cardRemaining">₹0</span>
+            </div>
+        </div>
+        <div class="card summary-card card-saved">
+            <div class="card-icon">🏦</div>
+            <div class="card-info">
+                <span class="card-label">Saved This Month</span>
+                <span class="card-value" id="cardSaved">₹0</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BUDGET BREAKDOWN (50/30/20) ===== -->
+    <section class="section" id="budget">
+        <h2 class="section-title">Budget Breakdown <span class="badge">50 / 30 / 20 Rule</span></h2>
+        <p class="section-desc">Your income is split into three smart buckets. Stay within each to build financial
+            health.</p>
+        <div class="budget-cards">
+            <!-- Needs -->
+            <div class="card budget-card needs-card">
+                <div class="budget-header">
+                    <span class="budget-emoji">🏠</span>
+                    <h3>Needs <span class="pct">50%</span></h3>
+                </div>
+                <p class="budget-examples">Rent, groceries, bills, insurance, EMIs</p>
+                <div class="budget-bar-track">
+                    <div class="budget-bar-fill needs-fill" id="needsFill" style="width:0%"></div>
+                </div>
+                <div class="budget-stats">
+                    <span>Allocated: <strong id="needsAlloc">₹0</strong></span>
+                    <span>Spent: <strong id="needsSpent">₹0</strong></span>
+                </div>
+            </div>
+            <!-- Wants -->
+            <div class="card budget-card wants-card">
+                <div class="budget-header">
+                    <span class="budget-emoji">🎮</span>
+                    <h3>Wants <span class="pct">30%</span></h3>
+                </div>
+                <p class="budget-examples">Dining out, entertainment, subscriptions, shopping</p>
+                <div class="budget-bar-track">
+                    <div class="budget-bar-fill wants-fill" id="wantsFill" style="width:0%"></div>
+                </div>
+                <div class="budget-stats">
+                    <span>Allocated: <strong id="wantsAlloc">₹0</strong></span>
+                    <span>Spent: <strong id="wantsSpent">₹0</strong></span>
+                </div>
+            </div>
+            <!-- Savings -->
+            <div class="card budget-card savings-card">
+                <div class="budget-header">
+                    <span class="budget-emoji">📈</span>
+                    <h3>Savings <span class="pct">20%</span></h3>
+                </div>
+                <p class="budget-examples">Emergency fund, investments, debt repayment</p>
+                <div class="budget-bar-track">
+                    <div class="budget-bar-fill savings-fill" id="savingsFill" style="width:0%"></div>
+                </div>
+                <div class="budget-stats">
+                    <span>Allocated: <strong id="savingsAlloc">₹0</strong></span>
+                    <span>Saved: <strong id="savingsSaved">₹0</strong></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EXPENSE TRACKER ===== -->
+    <section class="section" id="expenses">
+        <h2 class="section-title">Expense Tracker</h2>
+        <p class="section-desc">Log every expense to see where your money goes.</p>
+        <div class="expense-layout">
+            <div class="card expense-form-card">
+                <h3 class="form-title">Add Expense</h3>
+                <form id="expenseForm" autocomplete="off">
+                    <div class="form-group">
+                        <label for="expName">Description</label>
+                        <input type="text" id="expName" placeholder="e.g. Grocery shopping" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expAmount">Amount (₹)</label>
+                            <input type="number" id="expAmount" placeholder="0" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expCategory">Category</label>
+                            <select id="expCategory" required>
+                                <optgroup label="Needs (50%)">
+                                    <option value="rent">🏠 Rent / Housing</option>
+                                    <option value="groceries">🛒 Groceries</option>
+                                    <option value="utilities">💡 Utilities / Bills</option>
+                                    <option value="transport">🚗 Transport</option>
+                                    <option value="insurance">🛡️ Insurance</option>
+                                    <option value="healthcare">🏥 Healthcare</option>
+                                </optgroup>
+                                <optgroup label="Wants (30%)">
+                                    <option value="dining">🍔 Dining Out</option>
+                                    <option value="entertainment">🎬 Entertainment</option>
+                                    <option value="shopping">🛍️ Shopping</option>
+                                    <option value="subscriptions">📺 Subscriptions</option>
+                                    <option value="travel">✈️ Travel</option>
+                                </optgroup>
+                                <optgroup label="Savings (20%)">
+                                    <option value="savings">💰 Savings</option>
+                                    <option value="investments">📈 Investments</option>
+                                    <option value="debt">💳 Debt Repayment</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="expDate">Date</label>
+                        <input type="date" id="expDate" required>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Add Expense</button>
+                </form>
+            </div>
+
+            <div class="expense-right">
+                <div class="card expense-list-card">
+                    <div class="expense-list-header">
+                        <h3>Recent Expenses</h3>
+                        <span class="expense-count" id="expenseCount">0 items</span>
+                    </div>
+                    <div class="expense-list" id="expenseList">
+                        <div class="empty-state" id="emptyExpenses">
+                            <span class="empty-icon">📝</span>
+                            <p>No expenses logged yet. Start tracking!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card chart-card">
+                    <h3>Spending by Category</h3>
+                    <canvas id="categoryChart" width="360" height="250"></canvas>
+                    <div class="chart-legend" id="chartLegend"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SAVINGS GOAL ===== -->
+    <section class="section" id="savings">
+        <h2 class="section-title">Savings Goal</h2>
+        <p class="section-desc">Set a target and watch your progress grow over time.</p>
+        <div class="card savings-goal-card">
+            <div class="savings-form-row">
+                <div class="form-group">
+                    <label for="goalName">Goal Name</label>
+                    <input type="text" id="goalName" placeholder="e.g. Emergency Fund" value="">
+                </div>
+                <div class="form-group">
+                    <label for="goalTarget">Target Amount (₹)</label>
+                    <input type="number" id="goalTarget" placeholder="100000" min="1">
+                </div>
+                <button class="btn-primary" id="setGoalBtn">Set Goal</button>
+            </div>
+            <div class="savings-progress-area" id="savingsProgressArea" style="display:none;">
+                <div class="savings-progress-header">
+                    <span class="goal-name-display" id="goalNameDisplay">—</span>
+                    <span class="goal-pct" id="goalPct">0%</span>
+                </div>
+                <div class="savings-progress-track">
+                    <div class="savings-progress-fill" id="goalFill" style="width:0%"></div>
+                </div>
+                <div class="savings-progress-stats">
+                    <span>Saved: <strong id="goalSaved">₹0</strong></span>
+                    <span>Target: <strong id="goalTargetDisplay">₹0</strong></span>
+                    <span>Remaining: <strong id="goalRemaining">₹0</strong></span>
+                </div>
+                <p class="savings-eta" id="savingsEta"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SAVINGS ACTION PLAN ===== -->
+    <section class="section" id="action-plan">
+        <h2 class="section-title">Savings Action Plan 🎯</h2>
+        <p class="section-desc">Set a monthly savings target and we'll show you exactly where to cut back to hit it.</p>
+        <div class="card action-plan-card">
+            <div class="action-plan-input-row">
+                <div class="form-group">
+                    <label for="savingsTarget">I want to save this much every month (₹)</label>
+                    <input type="number" id="savingsTarget" placeholder="e.g. 5000" min="1">
+                </div>
+                <button class="btn-primary" id="generatePlanBtn">Generate Plan</button>
+            </div>
+            <div id="actionPlanResult" class="action-plan-result" style="display:none;">
+                <!-- Dynamically filled -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SMART TIPS ===== -->
+    <section class="section" id="tips">
+        <h2 class="section-title">Smart Tips 💡</h2>
+        <p class="section-desc">Personalized recommendations based on your spending patterns.</p>
+        <div class="tips-grid" id="tipsGrid">
+            <div class="card tip-card">
+                <span class="tip-icon">📊</span>
+                <h4>Get Started</h4>
+                <p>Enter your monthly income above to receive personalized financial tips.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>FinFlow &copy; 2026 — Your money, your rules. All data stays on your device.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
