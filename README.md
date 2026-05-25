@@ -1,5 +1,7 @@
 # FinFlow — Hand-Drawn Financial Tracker
 
+**Live:** [financial-tracker-lake-sigma.vercel.app](https://financial-tracker-lake-sigma.vercel.app/)
+
 A personal finance tracker with a playful **hand-drawn sketchbook aesthetic**. Track income, log expenses, follow the 50/30/20 budget rule, and reach savings goals — all data stays on your device.
 
 ![Screenshot](screenshot.png)
