@@ -21,9 +21,9 @@ const CATEGORY_META = {
 };
 
 const CHART_COLORS = [
-    '#6366f1', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6',
-    '#f97316', '#06b6d4', '#ef4444', '#84cc16', '#e879f9',
-    '#14b8a6', '#fb923c', '#a78bfa', '#f472b6',
+    '#2d5da1', '#d97706', '#ec4899', '#10b981', '#7c3aed',
+    '#ea580c', '#0891b2', '#be123c', '#65a30d', '#c026d3',
+    '#0d9488', '#b45309', '#6366f1', '#db2777',
 ];
 
 // ===== STATE =====
@@ -175,8 +175,8 @@ function renderCategoryChart() {
     legend.innerHTML = '';
 
     if (entries.length === 0) {
-        ctx.fillStyle = '#64748b';
-        ctx.font = '14px Inter, sans-serif';
+        ctx.fillStyle = '#2d2d2d';
+        ctx.font = '16px Patrick Hand';
         ctx.textAlign = 'center';
         ctx.fillText('Add expenses to see chart', canvas.width / 2, canvas.height / 2);
         return;
@@ -201,8 +201,8 @@ function renderCategoryChart() {
         const color = CHART_COLORS[i % CHART_COLORS.length];
 
         // Label
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '12px Inter, sans-serif';
+        ctx.fillStyle = '#2d2d2d';
+        ctx.font = '13px Patrick Hand';
         ctx.textAlign = 'right';
         ctx.fillText(meta.label, labelW - 8, y + barH / 2 + 4);
 
@@ -213,8 +213,8 @@ function renderCategoryChart() {
         ctx.fill();
 
         // Value
-        ctx.fillStyle = '#f1f5f9';
-        ctx.font = '600 12px Inter, sans-serif';
+        ctx.fillStyle = '#2d2d2d';
+        ctx.font = '13px Patrick Hand';
         ctx.textAlign = 'left';
         ctx.fillText(formatCurrency(amount), labelW + barWidth + 8, y + barH / 2 + 4);
 
@@ -253,7 +253,7 @@ function renderHeroDonut() {
         // Draw empty ring
         ctx.beginPath();
         ctx.arc(center, center, radius, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+        ctx.strokeStyle = '#e5e0d8';
         ctx.lineWidth = lineWidth;
         ctx.stroke();
         centerLabel.textContent = '—';
@@ -269,7 +269,7 @@ function renderHeroDonut() {
     const spent = totalSpent();
     const remaining = Math.max(state.income - spent, 0);
     if (remaining > 0) {
-        segments.push({ value: remaining, color: 'rgba(255,255,255,0.06)', label: 'Remaining' });
+        segments.push({ value: remaining, color: '#e5e0d8', label: 'Remaining' });
     }
 
     const total = segments.reduce((s, seg) => s + seg.value, 0) || 1;

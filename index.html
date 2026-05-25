@@ -9,7 +9,7 @@
         content="Track your income, allocate budgets with the 50/30/20 rule, monitor expenses, and reach your savings goals with FinFlow.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -45,8 +45,10 @@
                     min="0" step="100">
                 <button class="btn-primary" id="setIncomeBtn">Set Income</button>
             </div>
+            <div class="hero-arrow" aria-hidden="true"></div>
         </div>
         <div class="hero-visual">
+            <div class="hero-visual-deco" aria-hidden="true"></div>
             <canvas id="heroDonut" width="220" height="220"></canvas>
             <div class="donut-center-label">
                 <span class="donut-label-title">Budget</span>
@@ -57,28 +59,28 @@
 
     <!-- ===== DASHBOARD SUMMARY CARDS ===== -->
     <section class="summary-cards">
-        <div class="card summary-card card-income">
+        <div class="card summary-card card-income taped">
             <div class="card-icon">💵</div>
             <div class="card-info">
                 <span class="card-label">Monthly Income</span>
                 <span class="card-value" id="cardIncome">₹0</span>
             </div>
         </div>
-        <div class="card summary-card card-spent">
+        <div class="card summary-card card-spent taped">
             <div class="card-icon">🛒</div>
             <div class="card-info">
                 <span class="card-label">Total Spent</span>
                 <span class="card-value" id="cardSpent">₹0</span>
             </div>
         </div>
-        <div class="card summary-card card-remaining">
+        <div class="card summary-card card-remaining taped">
             <div class="card-icon">💎</div>
             <div class="card-info">
                 <span class="card-label">Remaining</span>
                 <span class="card-value" id="cardRemaining">₹0</span>
             </div>
         </div>
-        <div class="card summary-card card-saved">
+        <div class="card summary-card card-saved taped">
             <div class="card-icon">🏦</div>
             <div class="card-info">
                 <span class="card-label">Saved This Month</span>
@@ -94,7 +96,7 @@
             health.</p>
         <div class="budget-cards">
             <!-- Needs -->
-            <div class="card budget-card needs-card">
+            <div class="card budget-card needs-card taped">
                 <div class="budget-header">
                     <span class="budget-emoji">🏠</span>
                     <h3>Needs <span class="pct">50%</span></h3>
@@ -109,7 +111,7 @@
                 </div>
             </div>
             <!-- Wants -->
-            <div class="card budget-card wants-card">
+            <div class="card budget-card wants-card taped">
                 <div class="budget-header">
                     <span class="budget-emoji">🎮</span>
                     <h3>Wants <span class="pct">30%</span></h3>
@@ -124,7 +126,7 @@
                 </div>
             </div>
             <!-- Savings -->
-            <div class="card budget-card savings-card">
+            <div class="card budget-card savings-card taped">
                 <div class="budget-header">
                     <span class="budget-emoji">📈</span>
                     <h3>Savings <span class="pct">20%</span></h3>
